@@ -1,0 +1,132 @@
+<%- include('header') %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🌍 Sustainable Technology</span>
+    <h1 class="hero-title">Solutions for a<br><span class="hero-highlight">Planet in Transition</span></h1>
+    <p class="hero-subtitle">
+      Algofast brings together <strong><%= agents.length %> specialized AI agents</strong> to tackle climate change, accelerate renewable energy, eliminate waste, and protect the natural world.
+    </p>
+    <div class="hero-actions">
+      <a href="/pillars" class="btn btn-primary">Explore Pillars</a>
+      <a href="/team" class="btn btn-secondary">Meet the Whole Team →</a>
+    </div>
+
+    <!-- SOCIAL LINKS IN HERO -->
+    <div class="hero-social">
+      <span class="hero-social-label">Follow our journey</span>
+      <div class="hero-social-icons">
+        <% if (typeof socialLinks !== 'undefined') { %>
+          <% socialLinks.forEach(function(s) { %>
+          <a href="<%= s.url %>" class="hero-social-icon <%= s.primary ? 'hero-social-icon-primary' : '' %>" target="_blank" rel="noopener" title="<%= s.name %>">
+            <img src="<%= s.icon %>" alt="<%= s.name %>" width="28" height="28">
+          </a>
+          <% }); %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <span class="stat-value"><%= stats.totalAgents %></span>
+      <span class="stat-label">AI Agents</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value"><%= stats.productPillars %></span>
+      <span class="stat-label">Product Pillars</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value"><%= stats.specialists %></span>
+      <span class="stat-label">Sustainability Specialists</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value"><%= stats.frameworks %></span>
+      <span class="stat-label">Frameworks Supported</span>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS OVERVIEW -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Four Pillars of Impact</h2>
+      <p>Every solution we build fits into one of these domains</p>
+    </div>
+    <div class="pillar-grid">
+      <% pillars.forEach(function(p) { %>
+      <a href="/pillar/<%= p.id %>" class="pillar-card" style="--accent: <%= p.color %>">
+        <div class="pillar-card-icon"><%= p.icon %></div>
+        <div class="pillar-card-body">
+          <h3><%= p.name %></h3>
+          <p><%= p.description %></p>
+          <span class="pillar-card-cta">Explore →</span>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS PREVIEW -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>⚡ Your Sustainability Team</h2>
+      <p>All <%= agents.length %> agents ready to build, analyze, and deploy</p>
+    </div>
+    <div class="agent-grid">
+      <% agents.forEach(function(a) { %>
+      <a href="/agent/<%= a.id %>" class="agent-card" style="--accent: <%= a.color %>">
+        <div class="agent-card-header">
+          <span class="agent-card-emoji"><%= a.emoji %></span>
+          <span class="agent-card-role"><%= a.role %></span>
+        </div>
+        <h3 class="agent-card-name"><%= a.name %></h3>
+        <p class="agent-card-desc"><%= a.description.substring(0, 100) %>…</p>
+        <div class="agent-card-tags">
+          <% a.specialties.slice(0, 2).forEach(function(s) { %>
+          <span class="tag"><%= s %></span>
+          <% }); %>
+          <span class="tag tag-more">+<%= a.specialties.length - 2 %></span>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+    <div class="section-cta">
+      <a href="/team" class="btn btn-primary">Chat with the Whole Team →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORKS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>📋 Standards & Frameworks</h2>
+      <p>All solutions align with recognized climate and sustainability protocols</p>
+    </div>
+    <div class="frameworks-grid">
+      <div class="framework-item">GHG Protocol</div>
+      <div class="framework-item">SBTi</div>
+      <div class="framework-item">CDP</div>
+      <div class="framework-item">TCFD</div>
+      <div class="framework-item">CSRD / ESRS</div>
+      <div class="framework-item">ISO 14064</div>
+      <div class="framework-item">PCAF</div>
+      <div class="framework-item">GRI</div>
+      <div class="framework-item">SASB</div>
+      <div class="framework-item">EU Taxonomy</div>
+      <div class="framework-item">SEC Climate Rules</div>
+      <div class="framework-item">FTC Green Guides</div>
+    </div>
+  </div>
+</section>
+
+<%- include('footer') %>

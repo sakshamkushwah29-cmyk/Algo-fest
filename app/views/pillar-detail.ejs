@@ -1,0 +1,61 @@
+<%- include('header') %>
+
+<section class="page-header" style="border-bottom-color: <%= pillar.color %>40">
+  <div class="section-inner">
+    <a href="/pillars" class="back-link">← Back to Pillars</a>
+    <div class="pillar-detail-header">
+      <div class="pillar-detail-icon" style="background: <%= pillar.color %>20">
+        <span><%= pillar.icon %></span>
+      </div>
+      <div>
+        <span class="page-badge" style="background: <%= pillar.color %>20; color: <%= pillar.color %>"><%= pillar.emoji %> <%= pillar.name %></span>
+        <h1><%= pillar.name %></h1>
+        <p><%= pillar.description %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <h2>📋 Solution Capabilities</h2>
+    <div class="features-list">
+      <% pillar.features.forEach(function(f) { %>
+      <div class="feature-item" style="border-left-color: <%= pillar.color %>">
+        <span class="feature-bullet" style="background: <%= pillar.color %>"></span>
+        <span><%= f %></span>
+      </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>🤖 Lead Agent</h2>
+      <p>The specialist who owns this pillar</p>
+    </div>
+    <% 
+    const leadAgent = agents.find(a => a.name === pillar.leadAgent) || agents[0]; 
+    %>
+    <a href="/agent/<%= leadAgent.id %>" class="agent-card agent-card-row" style="--accent: <%= leadAgent.color %>">
+      <div class="agent-card-header">
+        <span class="agent-card-emoji"><%= leadAgent.emoji %></span>
+        <span class="agent-card-role"><%= leadAgent.role %></span>
+      </div>
+      <div class="agent-card-row-body">
+        <h3 class="agent-card-name"><%= leadAgent.name %></h3>
+        <p class="agent-card-desc"><%= leadAgent.description %></p>
+      </div>
+      <div class="agent-card-tags">
+        <% leadAgent.specialties.slice(0, 3).forEach(function(s) { %>
+        <span class="tag"><%= s %></span>
+        <% }); %>
+      </div>
+      <div class="agent-card-cta">View Profile →</div>
+    </a>
+  </div>
+</section>
+
+<%- include('footer') %>

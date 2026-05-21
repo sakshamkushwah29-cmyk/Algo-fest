@@ -1,0 +1,47 @@
+<%- include('header') %>
+
+<section class="page-header">
+  <div class="section-inner">
+    <span class="page-badge">🤖 Agent Roster</span>
+    <h1>Meet the Sustainability Team</h1>
+    <p>All <%= agents.length %> agents for climate, energy, waste, and environmental solutions</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="agent-grid agent-grid-full">
+      <% agents.forEach(function(a) { %>
+      <a href="/agent/<%= a.id %>" class="agent-card agent-card-lg" style="--accent: <%= a.color %>">
+        <div class="agent-card-header">
+          <span class="agent-card-emoji"><%= a.emoji %></span>
+          <span class="agent-card-role"><%= a.role %></span>
+        </div>
+        <h3 class="agent-card-name"><%= a.name %></h3>
+        <p class="agent-card-desc"><%= a.description.substring(0, 120) %>…</p>
+        <div class="agent-card-tags">
+          <% a.specialties.slice(0, 3).forEach(function(s) { %>
+          <span class="tag"><%= s %></span>
+          <% }); %>
+          <% if (a.specialties.length > 3) { %>
+          <span class="tag tag-more">+<%= a.specialties.length - 3 %></span>
+          <% } %>
+        </div>
+        <div class="agent-card-cta">View Profile →</div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-header">
+      <h2>💬 Chat with the Whole Team</h2>
+      <p>Select any agent and start a conversation instantly</p>
+    </div>
+    <a href="/team" class="btn btn-primary">Meet the Whole Team →</a>
+  </div>
+</section>
+
+<%- include('footer') %>

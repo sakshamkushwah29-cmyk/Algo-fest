@@ -1,0 +1,15 @@
+{
+  "name": "algofast-sustainable-tech",
+  "version": "1.0.0",
+  "description": "Algofast Sustainable Technology Product Suite - Local Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-session": "^1.19.0"
+  }
+}

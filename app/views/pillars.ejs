@@ -1,0 +1,38 @@
+<%- include('header') %>
+
+<section class="page-header">
+  <div class="section-inner">
+    <span class="page-badge">🏗️ Product Pillars</span>
+    <h1>Four Pillars of Sustainable Technology</h1>
+    <p>Climate. Energy. Waste. Environment. Every solution maps to one of these domains.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="pillar-detailed-grid">
+      <% pillars.forEach(function(p) { %>
+      <a href="/pillar/<%= p.id %>" class="pillar-detailed-card" style="--accent: <%= p.color %>">
+        <div class="pillar-detailed-top">
+          <span class="pillar-detailed-icon"><%= p.icon %></span>
+          <span class="pillar-detailed-emoji"><%= p.emoji %></span>
+        </div>
+        <h2><%= p.name %></h2>
+        <p><%= p.description %></p>
+        <div class="pillar-detailed-features">
+          <% p.features.slice(0, 4).forEach(function(f) { %>
+          <span class="pillar-feature">→ <%= f %></span>
+          <% }); %>
+          <span class="pillar-feature pillar-feature-more">+ <%= p.features.length - 4 %> more</span>
+        </div>
+        <div class="pillar-detailed-footer">
+          <span class="pillar-lead">Lead: <%= p.leadAgent %></span>
+          <span class="pillar-explore">Explore →</span>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('footer') %>

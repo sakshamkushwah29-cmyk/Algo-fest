@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "openwork-browser": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64883/mcp"
+    },
+    "chrome": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64884/mcp"
+    },
+    "openwork-ui": {
+      "type": "remote",
+      "url": "http://127.0.0.1:54536/mcp"
+    }
+  },
+  "default_agent": "openwork",
+  "provider": {
+    // OpenWork Cloud import: openwork (lpr_01ks0nec6xenft26m3hpyszh8w). Manage this entry from Cloud settings.
+    "lpr_01ks0nec6xenft26m3hpyszh8w": {
+      "id": "openrouter",
+      "name": "openwork",
+      "env": [
+        "OPENROUTER_API_KEY"
+      ],
+      "models": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "name": "Nemotron 3 Nano Omni (free)",
+          "family": "nemotron",
+          "release_date": "2026-04-28",
+          "attachment": true,
+          "reasoning": true,
+          "temperature": true,
+          "tool_call": true,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 65536,
+            "context": 256000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "audio",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      },
+      "npm": "@openrouter/ai-sdk-provider",
+      "api": "https://openrouter.ai/api/v1"
+    }
+  }
+}

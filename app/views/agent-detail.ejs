@@ -1,0 +1,78 @@
+<%- include('header') %>
+
+<section class="page-header">
+  <div class="section-inner">
+    <a href="/agents" class="back-link">← Back to Agents</a>
+    <div class="agent-detail-header">
+      <div class="agent-detail-emoji" style="background: <%= agent.color %>20"><%= agent.emoji %></div>
+      <div>
+        <span class="page-badge" style="background: <%= agent.color %>20; color: <%= agent.color %>"><%= agent.role %></span>
+        <h1><%= agent.name %></h1>
+        <p><%= agent.description %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="detail-grid">
+      <div class="detail-main">
+        <h2>🎯 Specialties</h2>
+        <div class="specialties-list">
+          <% agent.specialties.forEach(function(s) { %>
+          <div class="specialty-item" style="border-left-color: <%= agent.color %>">
+            <strong><%= s %></strong>
+          </div>
+          <% }); %>
+        </div>
+      </div>
+      <div class="detail-sidebar">
+        <div class="info-card">
+          <h3>Agent Info</h3>
+          <div class="info-row">
+            <span>Role</span>
+            <span><%= agent.role %></span>
+          </div>
+          <div class="info-row">
+            <span>ID</span>
+            <code><%= agent.id %></code>
+          </div>
+          <div class="info-row">
+            <span>OpenCode Invoke</span>
+            <code>@<%= agent.id %></code>
+          </div>
+          <div class="info-row">
+            <span>Specialties</span>
+            <span><%= agent.specialties.length %></span>
+          </div>
+        </div>
+        <div class="agent-cta-card" style="background: linear-gradient(135deg, <%= agent.color %>20, transparent); border-color: <%= agent.color %>40">
+          <p>To use this agent in OpenCode:</p>
+          <code class="invoke-code">@<%= agent.id %> [your request]</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>📍 Related Pillars</h2>
+      <p>Product areas where this agent contributes</p>
+    </div>
+    <div class="pillar-grid">
+      <% pillars.forEach(function(p) { %>
+      <a href="/pillar/<%= p.id %>" class="pillar-card pillar-card-sm" style="--accent: <%= p.color %>">
+        <div class="pillar-card-icon"><%= p.icon %></div>
+        <div class="pillar-card-body">
+          <h3><%= p.name %></h3>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('footer') %>

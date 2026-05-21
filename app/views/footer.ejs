@@ -1,0 +1,40 @@
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">🌍 Algofast</span>
+      <p class="footer-tagline">Sustainable Technology — solutions for climate, energy, waste, and the environment.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/pillars">Pillars</a>
+        <a href="/agents">Agents</a>
+      </div>
+      <div class="footer-col footer-col-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <% if (typeof socialLinks !== 'undefined') { %>
+            <% socialLinks.forEach(function(s) { %>
+            <a href="<%= s.url %>" class="social-icon <%= s.primary ? 'social-icon-primary' : '' %>" target="_blank" rel="noopener" title="<%= s.name %>">
+              <img src="<%= s.icon %>" alt="<%= s.name %>" width="24" height="24">
+            </a>
+            <% }); %>
+          <% } %>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Impact</h4>
+        <span>Built for the planet</span>
+        <span>Open source</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Algofast. Made with ❤️ for the planet.</p>
+  </div>
+</footer>
+
+</body>
+</html>
